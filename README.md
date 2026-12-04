@@ -16,3 +16,11 @@ One number, one case: a Bitcoin price call for 21:00 WIB, Saturday 5 December 20
 ## Bounty
 
 [Bitcoin Price Call: One Number, One Case](https://make.fun/c/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78) on make.fun.
+
+## Verification
+
+- Fresh-clone gate passed: `main.ts` was run twice from a fresh clone, cwd `/`,
+  exit 0 both times, output byte-identical to `entry.txt`
+  (sha256 `e3187a256f61ae2fd4477fef3b516120dc834396d918fbbd56f94d276548a11b`).
+- `check-local.mjs` passed twice.
+- Entry is 221 characters, one line, ASCII.
