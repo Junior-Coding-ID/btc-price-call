@@ -1,15 +1,12 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+// SPDX-License-Identifier: MIT
+// BTC Price Call entrypoint: read the one-line call from entry.txt next to
+// this file and write it verbatim to /output/entry.txt for the grader.
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 
-// REDO-3: fresh rebuild of the BTC $54,759 price-call entry.
-// The forecast text lives in entry.txt next to this file; this program
-// only copies it into the grader's output directory, unchanged.
-// No network, no computation, no edits: the judge must read the exact
-// 222 characters the author locked, byte for byte.
-const entryPath = fileURLToPath(new URL("./entry.txt", import.meta.url));
+const entryPath = new URL("./entry.txt", import.meta.url);
 const text = readFileSync(entryPath, "utf8");
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(dirname(entryPath), "out");
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), text, "utf8");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", text);
+
+console.log(`wrote /output/entry.txt (${text.length} chars)`);
